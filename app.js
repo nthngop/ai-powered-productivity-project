@@ -1,42 +1,52 @@
 const form = document.querySelector("#creator-form");
 const output = document.querySelector("#output");
+const generateButton = document.querySelector("#generate");
 const copyButton = document.querySelector("#copy");
 const status = document.querySelector("#status");
 
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const task = document.querySelector("#format").value;
-  const topic = document.querySelector("#topic").value.trim();
-  const platform = document.querySelector("#platform").value;
-  const tone = document.querySelector("#tone").value;
-  const audience = document.querySelector("#audience").value.trim() || "people interested in this topic";
-  const language = document.querySelector("#language").value;
 
-  if (!topic) return;
-  const prompt = `Act as an experienced ${platform} content strategist and creator.
+  const payload = {
+    task: document.querySelector("#format").value,
+    topic: document.querySelector("#topic").value.trim(),
+    platform: document.querySelector("#platform").value,
+    tone: document.querySelector("#tone").value,
+    audience: document.querySelector("#audience").value.trim(),
+    language: document.querySelector("#language").value,
+  };
 
-MY BRIEF
-Topic: ${topic}
-Task: ${task}
-Platform: ${platform}
-Target audience: ${audience}
-Tone: ${tone}
-Language: ${language}
+  if (!payload.topic) return;
 
-YOUR INSTRUCTIONS
-1. Create an original, audience-focused result for the task above.
-2. Start with a strong hook and avoid generic filler.
-3. Make the result clear, natural, specific, and easy to use.
-4. Do not invent facts, statistics, game details, or sources. Flag anything that needs verification.
-5. Format the answer with useful headings and keep it appropriate for ${platform}.
-6. Give me one strongest recommended version first, followed by two alternatives where relevant.
-
-Before finishing, check that the output matches the brief and sounds human rather than formulaic.`;
-
-  output.textContent = prompt;
+  generateButton.disabled = true;
+  copyButton.disabled = true;
+  generateButton.textContent = "Generating…";
+  output.textContent = "CreatorFlow is asking Gemini to create your content. This can take a few seconds…";
   output.classList.remove("empty");
-  copyButton.disabled = false;
-  status.textContent = "Prompt built successfully.";
+  status.textContent = "";
+
+  try {
+    const response = await fetch("/api/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Something went wrong. Please try again.");
+    }
+
+    output.textContent = data.text;
+    copyButton.disabled = false;
+    status.textContent = `Generated with ${data.model}.`;
+  } catch (error) {
+    output.textContent = error.message || "Could not connect to CreatorFlow. Make sure the local server is running.";
+    status.textContent = "Generation failed.";
+  } finally {
+    generateButton.disabled = false;
+    generateButton.innerHTML = 'Generate with AI <span>↗</span>';
+  }
 });
 
 copyButton.addEventListener("click", async () => {
@@ -44,6 +54,6 @@ copyButton.addEventListener("click", async () => {
     await navigator.clipboard.writeText(output.textContent);
     status.textContent = "Copied to clipboard.";
   } catch {
-    status.textContent = "Select the prompt and copy it manually.";
+    status.textContent = "Select the result and copy it manually.";
   }
 });
