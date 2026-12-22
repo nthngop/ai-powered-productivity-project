@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An AI-powered content assistant for independent video and social-media creators.">
+  <meta name="description" content="A more thoughtful AI content assistant for independent video and social-media creators.">
   <title>CreatorFlow — AI Creator Assistant</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -14,13 +14,13 @@
   </header>
   <main class="shell">
     <section class="intro">
-      <p class="eyebrow">CREATE WITH CLARITY</p>
-      <h1>Less blank-page time.<br><span>More ideas worth publishing.</span></h1>
-      <p class="subhead">Generate YouTube and social content with AI, shaped around your audience, platform and voice.</p>
+      <p class="eyebrow">MAKE CONTENT THAT SOUNDS LIKE YOU</p>
+      <h1>Less generic AI.<br><span>More creator personality.</span></h1>
+      <p class="subhead">Give CreatorFlow the context behind your content. Get sharper ideas, stronger hooks and drafts shaped around your voice.</p>
     </section>
     <section class="workspace">
       <form id="creator-form" class="panel">
-        <div class="panel-heading"><div><p class="eyebrow">YOUR BRIEF</p><h2>What are you creating?</h2></div><span class="step">01 / 02</span></div>
+        <div class="panel-heading"><div><p class="eyebrow">YOUR CREATOR BRIEF</p><h2>What are you making?</h2></div><span class="step">01 / 02</span></div>
         <label for="format">Content task</label>
         <select id="format">
           <option value="YouTube video titles and hooks">YouTube titles & hooks</option>
@@ -29,27 +29,35 @@
           <option value="A video script">Video script</option>
           <option value="Instagram caption and hashtags">Instagram caption & hashtags</option>
         </select>
-        <label for="topic">Video or topic</label>
-        <textarea id="topic" rows="4" maxlength="3000" placeholder="Example: 7 underrated co-op horror games to play with friends..." required></textarea>
+        <label for="topic">Topic, transcript or raw material</label>
+        <textarea id="topic" rows="5" maxlength="5000" placeholder="Be specific. Example: I tested 5 budget IEMs in PUBG PC. The Tangzu had clearer footsteps, but the KZ had stronger bass. My audience is competitive players deciding what to buy under ₹2,500." required></textarea>
+        <div class="two-col">
+          <div><label for="niche">Your niche</label><input id="niche" maxlength="120" placeholder="e.g. Gaming, PC hardware, beauty"></div>
+          <div><label for="goal">Main goal</label><select id="goal"><option value="Earn attention and deliver genuine value">Grow reach + engagement</option><option value="Get viewers to watch the full YouTube video">Funnel viewers to full video</option><option value="Build trust and authority">Build trust</option><option value="Drive comments and discussion">Start discussion</option><option value="Help viewers make a decision">Educate / help decide</option><option value="Promote a product or service honestly">Promote something</option></select></div>
+        </div>
+        <label for="angle">Your unique angle <span class="optional">optional, but powerful</span></label>
+        <textarea id="angle" rows="2" maxlength="600" placeholder="What is different about your take? Your opinion, test result, story, surprising detail or point of view…"></textarea>
+        <label for="creator-style">How should it sound? <span class="optional">optional</span></label>
+        <textarea id="creator-style" rows="2" maxlength="500" placeholder="e.g. Hinglish, direct, witty, fast-paced, no fake hype; explain like I'm talking to my gaming community."></textarea>
         <div class="two-col">
           <div><label for="platform">Platform</label><select id="platform"><option>YouTube</option><option>YouTube Shorts</option><option>Instagram Reels</option><option>Instagram</option><option>Multi-platform</option></select></div>
-          <div><label for="tone">Tone</label><select id="tone"><option>Engaging and conversational</option><option>High-energy and entertaining</option><option>Informative and trustworthy</option><option>Cinematic and dramatic</option><option>Funny and relatable</option></select></div>
+          <div><label for="tone">Tone</label><select id="tone"><option>Engaging and conversational</option><option>High-energy and entertaining</option><option>Informative and trustworthy</option><option>Cinematic and dramatic</option><option>Funny and relatable</option><option>Opinionated and direct</option></select></div>
         </div>
         <label for="audience">Target audience <span class="optional">optional</span></label>
-        <input id="audience" type="text" maxlength="200" placeholder="e.g. PC gamers in India">
+        <input id="audience" type="text" maxlength="200" placeholder="e.g. PC gamers in India who play competitive PUBG">
         <label for="language">Language</label>
         <select id="language"><option>Hinglish</option><option>English</option><option>Hindi</option></select>
-        <button id="generate" class="primary" type="submit">Generate with AI <span>↗</span></button>
+        <button id="generate" class="primary" type="submit">Generate better content <span>↗</span></button>
       </form>
       <section class="panel output-panel" aria-live="polite">
-        <div class="panel-heading"><div><p class="eyebrow">YOUR AI-GENERATED CONTENT</p><h2>Ready when you are.</h2></div><span class="spark">✧</span></div>
-        <p class="helper">Add your brief and select “Generate with AI”. CreatorFlow will send it securely to the server, which calls Gemini.</p>
-        <div id="output" class="output empty">Your AI-generated content will appear here…</div>
+        <div class="panel-heading"><div><p class="eyebrow">YOUR CREATORFLOW OUTPUT</p><h2>Make it worth publishing.</h2></div><span class="spark">✧</span></div>
+        <p class="helper">Specific details produce stronger results. Paste a transcript, key moments, opinions or facts when you have them. CreatorFlow won't pretend it has seen footage you haven't provided.</p>
+        <div id="output" class="output empty">Your tailored content will appear here…</div>
         <div class="output-actions"><button id="copy" class="secondary" disabled>Copy result</button><span id="status" role="status"></span></div>
-        <p class="disclaimer">AI output can contain mistakes. Review facts, links, names and platform requirements before publishing.</p>
+        <p class="disclaimer">AI output can contain mistakes. Review facts, names, links and platform requirements before publishing.</p>
       </section>
     </section>
-    <footer>Made for independent creators · <a href="https://github.com/nthngop/ai-powered-productivity-project">Open source on GitHub</a></footer>
+    <footer>Built for independent creators · <a href="https://github.com/nthngop/ai-powered-productivity-project">Open source on GitHub</a></footer>
   </main>
   <script src="app.js"></script>
 </body>
