@@ -7,21 +7,26 @@ const status = document.querySelector("#status");
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
+  const value = (id) => document.querySelector(id).value.trim();
   const payload = {
-    task: document.querySelector("#format").value,
-    topic: document.querySelector("#topic").value.trim(),
-    platform: document.querySelector("#platform").value,
-    tone: document.querySelector("#tone").value,
-    audience: document.querySelector("#audience").value.trim(),
-    language: document.querySelector("#language").value,
+    task: value("#format"),
+    topic: value("#topic"),
+    platform: value("#platform"),
+    tone: value("#tone"),
+    audience: value("#audience"),
+    language: value("#language"),
+    niche: value("#niche"),
+    angle: value("#angle"),
+    creatorStyle: value("#creator-style"),
+    goal: value("#goal"),
   };
 
   if (!payload.topic) return;
 
   generateButton.disabled = true;
   copyButton.disabled = true;
-  generateButton.textContent = "Generating…";
-  output.textContent = "CreatorFlow is asking Gemini to create your content. This can take a few seconds…";
+  generateButton.textContent = "Building your content…";
+  output.textContent = "CreatorFlow is building a more tailored result. This can take a few seconds…";
   output.classList.remove("empty");
   status.textContent = "";
 
@@ -32,10 +37,7 @@ form.addEventListener("submit", async (event) => {
       body: JSON.stringify(payload),
     });
     const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "Something went wrong. Please try again.");
-    }
+    if (!response.ok) throw new Error(data.error || "Something went wrong. Please try again.");
 
     output.textContent = data.text;
     copyButton.disabled = false;
@@ -45,7 +47,7 @@ form.addEventListener("submit", async (event) => {
     status.textContent = "Generation failed.";
   } finally {
     generateButton.disabled = false;
-    generateButton.innerHTML = 'Generate with AI <span>↗</span>';
+    generateButton.innerHTML = 'Generate better content <span>↗</span>';
   }
 });
 
