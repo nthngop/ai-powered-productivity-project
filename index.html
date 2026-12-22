@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A free prompt-building workspace for creators to plan YouTube and social content faster.">
+  <title>CreatorFlow — AI Creator Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✦</span> CreatorFlow</a>
+    <span class="top-note">A creator's prompt workspace</span>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">CREATE WITH CLARITY</p>
+      <h1>Less blank-page time.<br><span>More ideas worth publishing.</span></h1>
+      <p class="subhead">Build ready-to-use prompts for YouTube and social content. Copy them into the AI assistant you use.</p>
+    </section>
+    <section class="workspace">
+      <form id="creator-form" class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">YOUR BRIEF</p><h2>What are you creating?</h2></div><span class="step">01 / 02</span></div>
+        <label for="format">Content task</label>
+        <select id="format">
+          <option value="YouTube video titles and hooks">YouTube titles & hooks</option>
+          <option value="YouTube description and SEO tags">YouTube description & tags</option>
+          <option value="Short-form video ideas from a long video">Shorts / Reels ideas</option>
+          <option value="A video script">Video script</option>
+          <option value="Instagram caption and hashtags">Instagram caption & hashtags</option>
+        </select>
+        <label for="topic">Video or topic</label>
+        <textarea id="topic" rows="4" placeholder="Example: 7 underrated co-op horror games to play with friends..." required></textarea>
+        <div class="two-col">
+          <div><label for="platform">Platform</label><select id="platform"><option>YouTube</option><option>YouTube Shorts</option><option>Instagram Reels</option><option>Instagram</option><option>Multi-platform</option></select></div>
+          <div><label for="tone">Tone</label><select id="tone"><option>Engaging and conversational</option><option>High-energy and entertaining</option><option>Informative and trustworthy</option><option>Cinematic and dramatic</option><option>Funny and relatable</option></select></div>
+        </div>
+        <label for="audience">Target audience <span class="optional">optional</span></label>
+        <input id="audience" type="text" placeholder="e.g. PC gamers in India">
+        <label for="language">Language</label>
+        <select id="language"><option>Hinglish</option><option>English</option><option>Hindi</option></select>
+        <button class="primary" type="submit">Build my prompt <span>↗</span></button>
+      </form>
+      <section class="panel output-panel" aria-live="polite">
+        <div class="panel-heading"><div><p class="eyebrow">YOUR GENERATED PROMPT</p><h2>Ready when you are.</h2></div><span class="spark">✧</span></div>
+        <p class="helper">Fill in your brief and select “Build my prompt”. Your prompt will appear here, ready to copy into your preferred AI tool.</p>
+        <div id="output" class="output empty">Your tailored prompt will appear here…</div>
+        <div class="output-actions"><button id="copy" class="secondary" disabled>Copy prompt</button><span id="status" role="status"></span></div>
+        <p class="disclaimer">This starter version builds structured prompts in your browser. It does not call an AI model or send your brief to a server.</p>
+      </section>
+    </section>
+    <footer>Made for independent creators · Free starter project · <a href="https://github.com/nthngop/ai-powered-productivity-project">Open source on GitHub</a></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
