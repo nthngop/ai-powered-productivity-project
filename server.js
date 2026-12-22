@@ -67,22 +67,47 @@ Requirements:
 - For YouTube tags, provide one comma-separated line and keep it concise.
 - Do not claim to have watched or analyzed a video unless its content was provided.`;
 
-  try {
-    const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-    const response = await ai.models.generateContent({
-      model,
-      contents: prompt,
-      config: { maxOutputTokens: 1800, temperature: 0.8 },
-    });
-    const text = response.text?.trim();
-    if (!text) {
-      return res.status(502).json({ error: "The AI returned an empty response. Please try again." });
+  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+  const retryDelays = [800, 1800, 3500];
+  let lastError;
+
+  // Retry temporary capacity errors (503 / UNAVAILABLE) with exponential backoff.
+  for (let attempt = 0; attempt <= retryDelays.length; attempt++) {
+    try {
+      const response = await ai.models.generateContent({
+        model,
+        contents: prompt,
+        config: { maxOutputTokens: 1800, temperature: 0.8 },
+      });
+      const generatedText = response.text?.trim();
+      if (!generatedText) {
+        return res.status(502).json({ error: "The AI returned an empty response. Please try again." });
+      }
+      return res.json({ text: generatedText, model });
+    } catch (error) {
+      lastError = error;
+      const message = String(error?.message || error);
+      const status = Number(error?.status || error?.statusCode || error?.code);
+      const isTemporaryCapacityError =
+        status === 503 || /503|UNAVAILABLE|high demand|overloaded/i.test(message);
+
+      if (!isTemporaryCapacityError || attempt === retryDelays.length) break;
+
+      console.warn(`Gemini temporarily unavailable; retrying attempt ${attempt + 1}/${retryDelays.length}.`);
+      await new Promise((resolve) => setTimeout(resolve, retryDelays[attempt]));
     }
-    return res.json({ text, model });
-  } catch (error) {
-    console.error("Gemini request failed:", error?.message || error);
-    return res.status(502).json({ error: "Gemini could not generate a response. Check your API key, model access, and quota, then try again." });
   }
+
+  console.error("Gemini request failed:", lastError?.message || lastError);
+  const lastMessage = String(lastError?.message || lastError);
+  if (/503|UNAVAILABLE|high demand|overloaded/i.test(lastMessage)) {
+    return res.status(503).json({
+      error: "Gemini is temporarily busy. CreatorFlow retried automatically; please wait a minute and try again.",
+    });
+  }
+  return res.status(502).json({
+    error: "Gemini could not generate a response. Check your API key, model access, and quota, then try again.",
+  });
 });
 
 app.listen(port, () => {
